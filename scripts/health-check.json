@@ -1,0 +1,31 @@
+{
+  "name": "Tailnet agent health check",
+  "description": "Quick health checks for a tailnet-accessible agent node.",
+  "fail_fast": true,
+  "actions": [
+    {
+      "type": "command",
+      "name": "check_tailscale_status",
+      "command": "tailscale status --json 2>/dev/null || echo 'tailscale not found'"
+    },
+    {
+      "type": "command",
+      "name": "check_network",
+      "command": "ping -c 2 -W 2 1.1.1.1 2>&1 || true"
+    },
+    {
+      "type": "command",
+      "name": "check_disk",
+      "command": "df -h / | tail -1"
+    },
+    {
+      "type": "assert",
+      "name": "ensure_disk_not_full",
+      "command": "df / | awk 'NR==2 {exit ($5+0 >= 95)}'"
+    },
+    {
+      "type": "screenshot",
+      "name": "health_check_screenshot"
+    }
+  ]
+}

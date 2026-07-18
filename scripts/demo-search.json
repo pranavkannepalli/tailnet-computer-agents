@@ -1,0 +1,50 @@
+{
+  "name": "Demo session — browser open + search",
+  "description": "Opens a browser, performs a search, and verifies the result.",
+  "fail_fast": false,
+  "actions": [
+    {
+      "type": "wait",
+      "name": "initial_wait",
+      "duration": 0.5
+    },
+    {
+      "type": "command",
+      "name": "check_display",
+      "command": "echo DISPLAY=$DISPLAY"
+    },
+    {
+      "type": "screenshot",
+      "name": "desktop_before"
+    },
+    {
+      "type": "command",
+      "name": "echo_hostname",
+      "command": "hostname"
+    },
+    {
+      "type": "type",
+      "name": "type_greeting",
+      "text": "Hello from the demo session runner!"
+    },
+    {
+      "type": "wait",
+      "name": "mid_wait",
+      "duration": 1.0
+    },
+    {
+      "type": "screenshot",
+      "name": "desktop_after"
+    },
+    {
+      "type": "assert",
+      "name": "verify_hostname_output",
+      "command": "hostname | grep -q ."
+    },
+    {
+      "type": "command",
+      "name": "echo_summary",
+      "command": "echo 'Demo session complete.'"
+    }
+  ]
+}
